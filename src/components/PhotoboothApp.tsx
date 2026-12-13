@@ -56,7 +56,13 @@ const activeStripBg=stripBg??activeMember.color;
 }, []);
 
   const beginMember=async(m:Member)=>{setMember(m);setCut(0);setPhotos([null,null,null,null]);setZoom(1);setOffsetX(0);setOffsetY(0);setScreen("camera");await start();};
-  const goBack=()=>{if(screen==="camera"){stop();setScreen("members")}else if(screen==="members")setScreen("home");else if(screen==="review")setScreen("camera");else if(screen==="editor")setScreen("review");else setScreen("members");};
+  const goBack = () => {
+  if (screen === "editor") {
+    setScreen("review");
+  } else {
+    setScreen("camera");
+  }
+};
   const takePhoto=async()=>{
     if(!ready||!videoRef.current||busy)return;
     setBusy(true);
@@ -130,7 +136,18 @@ const download = async () => {
   a.remove();
 };
 
-  const restart=()=>{stop();setScreen("home");setMember(null);setPhotos([null,null,null,null]);setDecorations([]);setStripUrl("");};
+  const restart=async()=>{
+  setMember(members[0]);
+  setCut(0);
+  setPhotos([null,null,null,null]);
+  setDecorations([]);
+  setStripUrl("");
+  setZoom(1);
+  setOffsetX(0);
+  setOffsetY(0);
+  setScreen("camera");
+  await start();
+};
   const addSticker=(emoji:string)=>{const id=Date.now();setDecorations(p=>[...p,{id,emoji,x:80+Math.random()*820,y:80+Math.random()*180,size:42,rotation:(Math.random()-.5)*20}]);setSelectedSticker(id);};
   const updateSticker=(id:number,patch:Partial<Decoration>)=>setDecorations(p=>p.map(d=>d.id===id?{...d,...patch}:d));
   const stripRef=useRef<HTMLDivElement>(null);
@@ -214,7 +231,9 @@ const onStickerPointerUp = () => {
 
   return <div className="shell"><main className="app">
     <header className="topbar"><button className="brand" onClick={()=>screen!=="home"?goBack():null}>WE GO-6 <span>PHOTO</span> STUDIO</button><span>♡ A FANMADE FOUR CUT PHOTOBOOTH ♡</span><span>EST. 2026</span></header>
-     {screen==="camera"&&member&&<section className="content"><div className="toolbar"><div><div className="eyebrow">STEP 02 / THE PHOTO DATE</div><h2 style={{font:"bold 32px Playfair Display",margin:"8px 0"}}>{member.name} <i>× you</i></h2></div><button className="secondary" onClick={()=>{stop();setScreen("members")}}><ArrowLeft size={14} style={{verticalAlign:"middle"}}/> EXIT</button></div><div className="progress">{[0,1,2,3].map(i=><span key={i} className={i<=cut?"done":""}/>)}</div><div style={{display:"flex",justifyContent:"space-between",font:"11px DM Mono",marginBottom:15,color:"#9a7888"}}><span>PHOTO 0{cut+1} / 04</span><span>{completed} SAVED</span></div>
+     {screen==="camera"&&member&&<section className="content"><div className="toolbar"><div><div className="eyebrow">STEP 02 / THE PHOTO DATE</div><h2 style={{font:"bold 32px Playfair Display",margin:"8px 0"}}>{member.name} <i>× you</i></h2></div><button className="secondary" onClick={()=>setScreen("camera")}>
+  CAMERA READY
+</button></div><div className="progress">{[0,1,2,3].map(i=><span key={i} className={i<=cut?"done":""}/>)}</div><div style={{display:"flex",justifyContent:"space-between",font:"11px DM Mono",marginBottom:15,color:"#9a7888"}}><span>PHOTO 0{cut+1} / 04</span><span>{completed} SAVED</span></div>
       <div className="camera-layout"><div className="stage-wrap"><div className="stage" style={{"--stagebg":current.background} as React.CSSProperties}>
         <div className="stage-placeholder">YOUR LIVE CAMERA PREVIEW<br/>WILL APPEAR HERE</div>
         <video ref={videoRef} playsInline muted autoPlay style={{display:ready?"block":"none",left:"0%",top:"0%",width:"100%",height:"100%",transform:`scaleX(-1) scale(${zoom}) translate(${offsetX}%,${offsetY}%)`}}/>
