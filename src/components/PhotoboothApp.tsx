@@ -237,7 +237,10 @@ const onStickerPointerUp = () => {
   <span>✦ YOUR SCIENCE PHOTO EXPERIENCE ✦</span>
   <span>EST. 2026</span>
 </header>
-     {screen==="camera"&&member&&<section className="content"><div className="toolbar"><div><div className="eyebrow">STEP 02 / THE PHOTO DATE</div><h2 style={{font:"bold 32px Playfair Display",margin:"8px 0"}}>{member.name} <i>× you</i></h2></div><button className="secondary" onClick={()=>setScreen("camera")}>
+     {screen==="camera"&&member&&<section className="content"><div className="toolbar"><div><div className="eyebrow">PETROSAINS / PHOTO EXPERIENCE</div>
+<h2 style={{font:"bold 32px Playfair Display",margin:"8px 0"}}>
+  Explore. <i>Pose. Capture!</i>
+</h2></div><button className="secondary" onClick={()=>setScreen("camera")}>
   CAMERA READY
 </button></div><div className="progress">{[0,1,2,3].map(i=><span key={i} className={i<=cut?"done":""}/>)}</div><div style={{display:"flex",justifyContent:"space-between",font:"11px DM Mono",marginBottom:15,color:"#9a7888"}}><span>PHOTO 0{cut+1} / 04</span><span>{completed} SAVED</span></div>
       <div className="camera-layout"><div className="stage-wrap"><div className="stage" style={{"--stagebg":current.background} as React.CSSProperties}>
@@ -247,7 +250,9 @@ const onStickerPointerUp = () => {
         <div className="stage-deco"><span style={{position:"absolute",top:12,left:14,color:"#fff",fontSize:22,textShadow:"0 1px 4px #555"}}>✦</span><span style={{position:"absolute",bottom:12,right:14,color:"#fff",fontSize:22,textShadow:"0 1px 4px #555"}}>♡</span></div>
         {countdown!==null&&<div className="countdown">{countdown===0?"♥":countdown}</div>}
       </div>{!ready&&<div className="notice" style={{marginTop:12}}>{error||"Camera permission is needed to take your photo. Use HTTPS or localhost."}<button className="secondary" style={{marginLeft:8}} onClick={start}>ENABLE CAMERA</button></div>}</div>
-      <aside className="camera-panel"><div className="panel-title"><Camera size={14} style={{verticalAlign:"middle"}}/> LIVE COMPOSITION</div><div className="notice">Move into the open space beside your fixed member cutout. The idol layer stays locked in place.</div>
+      <aside className="camera-panel"><div className="panel-title"><Camera size={14} style={{verticalAlign:"middle"}}/> LIVE COMPOSITION</div><div className="notice">
+  Get into position, strike your favourite pose and capture four fun moments!
+</div>
         <div className="control"><label><span>ZOOM</span><span>{zoom.toFixed(1)}×</span></label><input type="range" min="1" max="2.5" step=".05" value={zoom} onChange={e=>setZoom(Number(e.target.value))}/></div>
         <div className="control"><label><span>HORIZONTAL CROP</span><span>{offsetX}</span></label><input type="range" min="-25" max="25" value={offsetX} onChange={e=>setOffsetX(Number(e.target.value))}/></div>
         <div className="control"><label><span>VERTICAL CROP</span><span>{offsetY}</span></label><input type="range" min="-25" max="25" value={offsetY} onChange={e=>setOffsetY(Number(e.target.value))}/></div>
@@ -303,7 +308,7 @@ const onStickerPointerUp = () => {
     )}
   </div>
 ))}</div>
-      <aside className="camera-panel"><div className="panel-title">PAPER & PRETTY THINGS</div><label className="eyebrow">STRIP BACKGROUND</label><div className="sticker-tools" style={{margin:"10px 0 20px"}}>{members.map(m=>m.color).map(c=><button key={c} aria-label={`Background ${c}`} onClick={()=>setStripBg(c)} style={{width:32,height:32,borderRadius:"50%",background:c,border:"1px solid #ddc5ce"}}/>)}</div><label className="eyebrow">ADD STICKERS</label><div className="sticker-tools" style={{margin:"10px 0 20px"}}>{[...new Set([...marks,...(member?.stickers??[])])].map(s=><button className="sticker-btn" key={s} onClick={()=>addSticker(s)}>{s}</button>)}</div>{activeSticker&&<>
+      <aside className="camera-panel"><div className="panel-title">SCIENCE & CREATIVE STICKERS</div><label className="eyebrow">STRIP BACKGROUND</label><div className="sticker-tools" style={{margin:"10px 0 20px"}}>{members.map(m=>m.color).map(c=><button key={c} aria-label={`Background ${c}`} onClick={()=>setStripBg(c)} style={{width:32,height:32,borderRadius:"50%",background:c,border:"1px solid #ddc5ce"}}/>)}</div><label className="eyebrow">ADD STICKERS</label><div className="sticker-tools" style={{margin:"10px 0 20px"}}>{[...new Set([...marks,...(member?.stickers??[])])].map(s=><button className="sticker-btn" key={s} onClick={()=>addSticker(s)}>{s}</button>)}</div>{activeSticker&&<>
   <button
     className="secondary"
     onClick={()=>{
@@ -314,7 +319,9 @@ const onStickerPointerUp = () => {
     <Trash2 size={13}/> DELETE SELECTED
   </button>
 </>}<button className="secondary" style={{width:"100%",marginTop:14}} onClick={()=>{setDecorations([]);setSelectedSticker(null)}}>RESET DECORATIONS</button><button className="big-capture" onClick={buildStrip}>PREVIEW FINAL STRIP →</button></aside></div></section>}
-    {screen==="final"&&<section className="content"><div className="eyebrow">STEP 05 / KEEP THIS FOREVER</div><h2 style={{font:"bold 42px Playfair Display",margin:"10px 0"}}>Your photo is ready. ♡</h2><p style={{color:"#907b84",fontSize:13}}>A little proof that you virtually met your idols. Download the full-resolution PNG.</p><div style={{display:"flex",justifyContent:"center",margin:"28px 0"}}>{stripUrl&&<img src={stripUrl} alt="Final four cut photostrip" style={{width:"min(100%,360px)",boxShadow:"0 12px 35px #4a273522"}}/>}</div><div style={{display:"flex",justifyContent:"center",gap:10,flexWrap:"wrap"}}><button className="primary" onClick={download}><Download size={15} style={{verticalAlign:"middle"}}/> DOWNLOAD PHOTO STRIP</button><button className="secondary" onClick={()=>{setScreen("camera");retake(0)}}><RefreshCw size={14} style={{verticalAlign:"middle"}}/> RETAKE PHOTO</button><button className="secondary" onClick={restart}>START AGAIN</button></div></section>}
+    {screen==="final"&&<section className="content"><div className="eyebrow">STEP 05 / KEEP THIS FOREVER</div><h2 style={{font:"bold 42px Playfair Display",margin:"10px 0"}}>
+  Experiment complete! ♡
+</h2><p style={{color:"#907b84",fontSize:13}}>A little proof that you virtually met your idols. Download the full-resolution PNG.</p><div style={{display:"flex",justifyContent:"center",margin:"28px 0"}}>{stripUrl&&<img src={stripUrl} alt="Final four cut photostrip" style={{width:"min(100%,360px)",boxShadow:"0 12px 35px #4a273522"}}/>}</div><div style={{display:"flex",justifyContent:"center",gap:10,flexWrap:"wrap"}}><button className="primary" onClick={download}><Download size={15} style={{verticalAlign:"middle"}}/> DOWNLOAD PHOTO STRIP</button><button className="secondary" onClick={()=>{setScreen("camera");retake(0)}}><RefreshCw size={14} style={{verticalAlign:"middle"}}/> RETAKE PHOTO</button><button className="secondary" onClick={restart}>START AGAIN</button></div></section>}
     
 <footer className="footer">
   <span>© 2026 PETROSAINS PHOTO BOOTH</span>
