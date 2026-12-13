@@ -230,7 +230,13 @@ const onStickerPointerUp = () => {
   const activeSticker=decorations.find(d=>d.id===selectedSticker);
 
   return <div className="shell"><main className="app">
-    <header className="topbar"><button className="brand" onClick={()=>screen!=="home"?goBack():null}>WE GO-6 <span>PHOTO</span> STUDIO</button><span>♡ A FANMADE FOUR CUT PHOTOBOOTH ♡</span><span>EST. 2026</span></header>
+    <header className="topbar">
+  <button className="brand" onClick={() => setScreen("camera")}>
+    PETROSAINS <span>PHOTO</span> BOOTH
+  </button>
+  <span>✦ YOUR SCIENCE PHOTO EXPERIENCE ✦</span>
+  <span>EST. 2026</span>
+</header>
      {screen==="camera"&&member&&<section className="content"><div className="toolbar"><div><div className="eyebrow">STEP 02 / THE PHOTO DATE</div><h2 style={{font:"bold 32px Playfair Display",margin:"8px 0"}}>{member.name} <i>× you</i></h2></div><button className="secondary" onClick={()=>setScreen("camera")}>
   CAMERA READY
 </button></div><div className="progress">{[0,1,2,3].map(i=><span key={i} className={i<=cut?"done":""}/>)}</div><div style={{display:"flex",justifyContent:"space-between",font:"11px DM Mono",marginBottom:15,color:"#9a7888"}}><span>PHOTO 0{cut+1} / 04</span><span>{completed} SAVED</span></div>
@@ -249,7 +255,7 @@ const onStickerPointerUp = () => {
         <p style={{fontSize:10,color:"#a28b94",lineHeight:1.5}}>Tip: Use your phone's front camera and keep your face inside the frame. Preview is mirrored like a selfie.</p>
       </aside></div></section>}
     {screen==="review"&&<section className="content"><div className="eyebrow">STEP 03 / YOUR FOUR-CUT MEMORY</div><h2 style={{font:"bold 42px Playfair Display",margin:"10px 0"}}>Look at you two. ♡</h2><p style={{color:"#907b84",fontSize:13}}>All four moments are saved in this browser tab. Retake only the cut you want to redo.</p><div className="preview-grid">{photos.map((p,i)=><button key={i} className="preview-cut" onClick={()=>retake(i)}>{p?<img src={p} alt={`Captured cut ${i+1}`}/>:<span>EMPTY</span>}<small>RETAKE 0{i+1}</small></button>)}</div><div style={{display:"flex",justifyContent:"center",gap:10,flexWrap:"wrap"}}><button className="secondary" onClick={()=>retake(0)}><RefreshCw size={14} style={{verticalAlign:"middle"}}/> RETAKE PHOTO</button><button className="primary" onClick={()=>setScreen("editor")}>DECORATE YOUR STRIP →</button></div></section>}
-    {screen==="editor"&&<section className="content"><div className="toolbar"><div><div className="eyebrow">STEP 04 / LITTLE EXTRAS</div><h2 style={{font:"bold 36px Playfair Display",margin:"8px 0"}}>Make it yours.</h2></div><button className="secondary" onClick={()=>setScreen("review")}><ArrowLeft size={14}/> BACK</button></div><div className="editor-layout"><div className="strip" ref={stripRef} style={{background:activeStripBg}}>{photos.map((p,i)=><div className="strip-cut" key={i}>{p&&<img src={p} alt={`Cut ${i+1}`}/>}</div>)}<div className="strip-footer">{member?.name.toUpperCase()} · WE GO-6 PHOTO STUDIO</div>{decorations.map(d => (
+    {screen==="editor"&&<section className="content"><div className="toolbar"><div><div className="eyebrow">STEP 04 / LITTLE EXTRAS</div><h2 style={{font:"bold 36px Playfair Display",margin:"8px 0"}}>Make it yours.</h2></div><button className="secondary" onClick={()=>setScreen("review")}><ArrowLeft size={14}/> BACK</button></div><div className="editor-layout"><div className="strip" ref={stripRef} style={{background:activeStripBg}}>{photos.map((p,i)=><div className="strip-cut" key={i}>{p&&<img src={p} alt={`Cut ${i+1}`}/>}</div>)}<div className="strip-footer">PETROSAINS · PHOTO BOOTH</div>{decorations.map(d => (
   <div
     key={d.id}
     className="sticker-wrap"
@@ -311,7 +317,7 @@ const onStickerPointerUp = () => {
     {screen==="final"&&<section className="content"><div className="eyebrow">STEP 05 / KEEP THIS FOREVER</div><h2 style={{font:"bold 42px Playfair Display",margin:"10px 0"}}>Your photo is ready. ♡</h2><p style={{color:"#907b84",fontSize:13}}>A little proof that you virtually met your idols. Download the full-resolution PNG.</p><div style={{display:"flex",justifyContent:"center",margin:"28px 0"}}>{stripUrl&&<img src={stripUrl} alt="Final four cut photostrip" style={{width:"min(100%,360px)",boxShadow:"0 12px 35px #4a273522"}}/>}</div><div style={{display:"flex",justifyContent:"center",gap:10,flexWrap:"wrap"}}><button className="primary" onClick={download}><Download size={15} style={{verticalAlign:"middle"}}/> DOWNLOAD PHOTO STRIP</button><button className="secondary" onClick={()=>{setScreen("camera");retake(0)}}><RefreshCw size={14} style={{verticalAlign:"middle"}}/> RETAKE PHOTO</button><button className="secondary" onClick={restart}>START AGAIN</button></div></section>}
     
 <footer className="footer">
-  <span>© 2026 WE GO-6 PHOTO STUDIO · FAN-MADE PHOTOBOOTH</span>
+  <span>© 2026 PETROSAINS PHOTO BOOTH</span>
   <span>MADE WITH ♡, SAVED LOCALLY</span>
   <p style={{
     fontSize: "10px",
@@ -321,11 +327,7 @@ const onStickerPointerUp = () => {
     textAlign: "center",
     opacity: 0.8
   }}>
-    Unofficial fan-made photobooth for personal entertainment only.
-    All images, names, logos and related materials belong to their
-    respective owners. I do not claim ownership of any original
-    materials featured here. No copyright infringement intended.
-    Not affiliated with or endorsed by We Go-6 or its management.
+An independent photo experience.
   </p>
 </footer>
 
