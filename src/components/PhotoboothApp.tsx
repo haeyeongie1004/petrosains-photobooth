@@ -15,8 +15,8 @@ const marks=[
   "💗","💖","💞","⭐","☀️","🐰","🐻","🐱"
 ];
 export default function PhotoboothApp(){
-  const [screen,setScreen]=useState<Screen>("home");
-  const [member,setMember]=useState<Member|null>(null);
+  const [screen,setScreen]=useState<Screen>("camera");
+  const [member,setMember]=useState<Member|null>(members[0]);
   const [cut,setCut]=useState(0);
   const [photos,setPhotos]=useState<(string|null)[]>([null,null,null,null]);
   const [zoom,setZoom]=useState(1);
@@ -47,6 +47,13 @@ const activeStripBg=stripBg??activeMember.color;
   useEffect(()=>{
   setStripBg(null);
 },[activeMember.id]);
+  useEffect(() => {
+  start();
+
+  return () => {
+    stop();
+  };
+}, []);
 
   const beginMember=async(m:Member)=>{setMember(m);setCut(0);setPhotos([null,null,null,null]);setZoom(1);setOffsetX(0);setOffsetY(0);setScreen("camera");await start();};
   const goBack=()=>{if(screen==="camera"){stop();setScreen("members")}else if(screen==="members")setScreen("home");else if(screen==="review")setScreen("camera");else if(screen==="editor")setScreen("review");else setScreen("members");};
