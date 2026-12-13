@@ -211,7 +211,7 @@ const onStickerPointerUp = () => {
       <div><div className="eyebrow">WE GO-6 FOREST STUDIO ✦</div><h1>Four cuts.<br/><i>We Go</i> -6.</h1><p>Take pictures with the We Go-6 members. A tiny photo date, just for you and your multi-persona idols.</p><button className="primary" onClick={()=>setScreen("members")}>START PHOTOBOOTH <span>↗</span></button><div style={{marginTop:30,font:"10px DM Mono",color:"#b08c9b",letterSpacing:".12em"}}>✦ NO LOGIN · NO UPLOADS · JUST MEMORIES ✦</div></div>
       <div className="hero-art">
   <img
-    src="/wego6-welcome.png"
+    src="/petrosains-photobooth/wego6-welcome.png"
     alt="Wego6 members"
     className="welcome-photo"
   />
