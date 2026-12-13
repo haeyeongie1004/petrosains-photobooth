@@ -15,13 +15,30 @@ const memberNames = [
   "KUTA"
 ];
 
-export const members: Member[] = themes.map((t,i)=>({
-  id:`member-0${i+1}`, name:memberNames[i], color:t.color, background:t.bg,
-  profile:`/members/member-0${i+1}/profile.svg`, stickers:t.stickers,
-  cuts:[1,2,3,4].map(n=>({
-    background:t.bg,
-    idol:`/members/member-0${i+1}/cut-0${n}.png`,
-    camera:{...defaultCamera, x: n===2?2:0, y:0, width:100, height:100, zoom:1, offsetX:0, offsetY:0, mirror:true},
-    caption:`CUT 0${n}`
+
+const BASE_PATH = "/petrosains-photobooth";
+
+export const members: Member[] = themes.map((t, i) => ({
+  id: `member-0${i + 1}`,
+  name: memberNames[i],
+  color: t.color,
+  background: t.bg,
+  profile: `${BASE_PATH}/members/member-0${i + 1}/profile.svg`,
+  stickers: t.stickers,
+  cuts: [1, 2, 3, 4].map(n => ({
+    background: t.bg,
+    idol: `${BASE_PATH}/members/member-0${i + 1}/cut-0${n}.png`,
+    camera: {
+      ...defaultCamera,
+      x: n === 2 ? 2 : 0,
+      y: 0,
+      width: 100,
+      height: 100,
+      zoom: 1,
+      offsetX: 0,
+      offsetY: 0,
+      mirror: true
+    },
+    caption: `CUT 0${n}`
   }))
 }));
